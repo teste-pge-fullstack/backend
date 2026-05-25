@@ -1,9 +1,10 @@
 package com.pge.rider.modules.ride.domain;
 
-import com.pge.rider.modules.user.domain.User;
 import java.time.LocalDateTime;
 
 import org.hibernate.annotations.CreationTimestamp;
+
+import com.pge.rider.modules.user.domain.User;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -71,7 +72,24 @@ public class Ride {
     public boolean canBeAccepted() {
         return status == RideStatus.PENDING;
     }
-    
+
+    public boolean canBeCompleted() {
+        return status == RideStatus.IN_PROGRESS;
+    }
+
+    public boolean canBeCancelled() {
+        return status == RideStatus.PENDING || status == RideStatus.IN_PROGRESS;
+    }
+
+    public void cancel(Long driverUserId) {
+        this.status = RideStatus.CANCELLED;
+    }
+
+    public void complete(Long driverUserId) {
+        this.status = RideStatus.COMPLETED;
+        this.completedAt = LocalDateTime.now();
+    }
+
     public void accept(User driver) {
         this.driver = driver;
         this.status = RideStatus.IN_PROGRESS;

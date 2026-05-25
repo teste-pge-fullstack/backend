@@ -14,6 +14,8 @@ public record RideResponse(Long id,
         String destino,
         RideStatus status,
         String driverName,
+        String clientName,
+        String clientPhone,
         LocalDateTime createdAt,
         LocalDateTime acceptedAt) {
 
